@@ -181,8 +181,11 @@ class _HomeScreenState extends State<HomeScreen> {
                           if (board != null) ?_liveStatus(context, board),
                         ]),
                       ),
-                      if (c.distanceMeters != null) Text(_distance(c.distanceMeters!), style: theme.textTheme.bodyMedium),
-                      const Icon(Icons.expand_more),
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.search, size: 18, color: theme.colorScheme.primary),
+                        const SizedBox(width: 4),
+                        Text('Cambiar', style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
+                      ]),
                     ]),
                   ),
                 ),
@@ -332,9 +335,6 @@ class _HomeScreenState extends State<HomeScreen> {
           style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
     );
   }
-
-  static String _distance(double m) =>
-      m < 1000 ? '${(m / 10).round() * 10} m' : '${(m / 1000).toStringAsFixed(1).replaceAll('.', ',')} km';
 }
 
 class _FilterChips extends StatelessWidget {

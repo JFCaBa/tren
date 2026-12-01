@@ -70,6 +70,15 @@ void main() {
     expect(find.textContaining(RegExp(r'En vivo · \d\d:\d\d')), findsOneWidget);
   });
 
+  testWidgets('no distance next to the station; «Cambiar» opens the station search', (tester) async {
+    final c = await started(tester);
+    await show(tester, c);
+    expect(find.textContaining(RegExp(r'^\d+ m$|^\d+,\d km$')), findsNothing);
+    await tester.tap(find.text('Cambiar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Usar mi ubicación'), findsOneWidget);
+  });
+
   testWidgets('the first train is shown large, the rest as rows', (tester) async {
     final c = await started(tester);
     await show(tester, c);
