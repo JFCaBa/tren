@@ -93,3 +93,10 @@
   publicación manual. Falta: «Add for Review» (usuario).
 - Play: borrador de release en Alpha con notas es-ES de la 1.5.1; AAB 1.5.1 (21) en
   `app/build/app/outputs/bundle/release/app-release.aab` (54 MB, lo arrastra el usuario).
+
+## 1.5.2 (22) — «Cambiar» y «Tu tren · en <estación>» (01-12-2026)
+
+- La distancia junto al nombre de la estación se cambia por un botón «Cambiar» (lupa); la franja «Tu tren»
+  dice en qué estación lo sigues cuando miras otra. (A raíz de una probadora de What Platform.)
+- iOS: build 22 subido; ASC 1.5.2 creada con build 22, novedades y publicación manual (la 1.5.1 ya está publicada).
+  Falta: «Add for Review» (usuario). Android: AAB sin compilar todavía.
