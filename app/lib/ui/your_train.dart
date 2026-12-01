@@ -6,8 +6,11 @@ import '../follow/follow_logic.dart';
 /// The followed train while another station is on screen, like a ride-hailing app's "your car"
 /// strip: countdown, platform and where it is. Tap to open its station.
 class YourTrainStrip extends StatelessWidget {
-  const YourTrainStrip({super.key, required this.train, this.reading, required this.nowUtc, this.onTap});
+  const YourTrainStrip({super.key, required this.train, this.stationName, this.reading, required this.nowUtc, this.onTap});
   final FollowedTrain train;
+
+  /// The station it was followed at, when another one is on screen.
+  final String? stationName;
   final TrainReading? reading;
   final DateTime nowUtc;
   final VoidCallback? onTap;
@@ -38,7 +41,8 @@ class YourTrainStrip extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Tu tren', style: small?.copyWith(fontWeight: FontWeight.w700)),
+                Text(stationName == null ? 'Tu tren' : 'Tu tren · en $stationName',
+                    style: small?.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
                 Text(train.title,
                     style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: fg),
                     maxLines: 1,

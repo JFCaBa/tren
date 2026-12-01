@@ -274,13 +274,16 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget? _yourTrain(BuildContext context, int followedAt) {
     final t = widget.tracker?.train ?? widget.follower?.current;
     if (t == null || followedAt >= 0) return null;
+    final elsewhere = controller.station?.id != t.stopId;
+    final from = [for (final (id, name) in t.route) if (id == t.stopId) name].firstOrNull;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: YourTrainStrip(
         train: t,
+        stationName: elsewhere && from != null ? shortStopName(from) : null,
         reading: widget.tracker?.reading,
         nowUtc: controller.now().toUtc(),
-        onTap: controller.station?.id == t.stopId ? null : () => controller.selectStation(t.stopId),
+        onTap: elsewhere ? () => controller.selectStation(t.stopId) : null,
       ),
     );
   }
