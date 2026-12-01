@@ -56,6 +56,10 @@ Datos abiertos de Renfe (licencia CC BY 4.0): https://data.renfe.com/
 
 ## Novedades de esta versión
 
+**1.5.2:**
+• Nuevo botón «Cambiar» junto al nombre de la estación para elegir cualquier otra.
+• Si sigues un tren de otra estación, verás cuál: «Tu tren · en Silla».
+
 **1.5.1:**
 • Los nombres de estación largos ya se leen enteros, en dos líneas si hace falta.
 
