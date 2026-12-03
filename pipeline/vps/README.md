@@ -56,12 +56,18 @@ Setup (once, with sudo for the directory):
 
 ```sh
 sudo install -d -o ubuntu -g ubuntu -m 755 /opt/anden/data
-~/anden-platforms/src/pipeline/vps/feed.sh && tail -3 /opt/anden/data/feed.log
-(crontab -l; echo '30 2 * * * $HOME/anden-platforms/src/pipeline/vps/feed.sh') | crontab -
+ANDEN_SRC=/opt/anden/repo /opt/anden/repo/pipeline/vps/feed.sh && tail -3 /opt/anden/data/feed.log
+(crontab -l; echo '30 2 * * * ANDEN_SRC=/opt/anden/repo /opt/anden/repo/pipeline/vps/feed.sh') | crontab -
 ```
 
-The cron does not run the tests: after `git -C ~/anden-platforms/src pull --ff-only`, run
-`cd ~/anden-platforms/src/pipeline && python3 -m unittest discover -s tests`.
+The cron runs `feed.sh` and `build_feed.py` from the served checkout `/opt/anden/repo`, which every
+deploy updates (`sudo git pull --ff-only`). Until 03-12-2026 it ran the collector's clone
+`~/anden-platforms/src`, which nobody pulled: the website's pages stopped being rebuilt and pages
+of stations gone from the timetables showed as soft 404 in Search Console. The collector
+(`collect.sh`, every minute) still runs from `~/anden-platforms/src`.
+
+The cron does not run the tests: after a deploy, run
+`cd /opt/anden/repo/pipeline && python3 -m unittest discover -s tests`.
 
 ## Website (`andenapp.com`)
 
